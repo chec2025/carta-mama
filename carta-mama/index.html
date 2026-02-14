@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Para Mamá 💐</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: linear-gradient(135deg, #ffd6e8, #fff0f5);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      text-align: center;
+    }
+
+    .contenedor {
+      background: white;
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+      max-width: 420px;
+      width: 90%;
+      position: relative;
+    }
+
+    .flor {
+      width: 180px; /* MÁS GRANDE */
+      margin-bottom: 15px;
+    }
+
+    h1 {
+      color: #e91e63;
+      font-size: 22px;
+    }
+
+    button {
+      margin-top: 15px;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 10px;
+      background-color: #e91e63;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background-color: #c2185b;
+    }
+
+    #mensaje {
+      margin-top: 20px;
+      color: #444;
+      font-size: 15px;
+      line-height: 1.6;
+    }
+
+    .oculto {
+      display: none;
+    }
+
+    .btn-musica {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      border-radius: 50%;
+      width: 55px;
+      height: 55px;
+      font-size: 18px;
+      background-color: #e91e63;
+    }
+
+    .descargar {
+      display: inline-block;
+      margin-top: 20px;
+      padding: 10px 18px;
+      border-radius: 10px;
+      background-color: #ff4081;
+      color: white;
+      text-decoration: none;
+      font-size: 15px;
+      transition: 0.3s;
+    }
+
+    .descargar:hover {
+      background-color: #d81b60;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="contenedor">
+    <img src="200.gif" class="flor">
+
+    <h1>Feliz San Valentín, Mamá 💖</h1>
+
+    <button id="btnCarta">Abrir nota 💌</button>
+
+    <p id="mensaje" class="oculto">
+      Mamá,<br><br>
+      Gracias por tu amor infinito,<br>
+      por cada consejo, cada abrazo<br>
+      y cada vez que estuviste cuando más te necesité.<br><br>
+      Eres mi ejemplo de fuerza,<br>
+      mi lugar seguro y mi mayor bendición.<br><br>
+      Te amo con todo mi corazón 💕<br><br>
+      Con amor,<br>
+      Luis
+    </p>
+
+    <!-- BOTÓN DESCARGAR PDF -->
+    <a href="carta.pdf" download id="pdf" class="descargar oculto">
+      📄 Descargar carta completa
+    </a>
+  </div>
+
+  <!-- BOTÓN MÚSICA -->
+  <button id="btnMusica" class="btn-musica oculto">⏸</button>
+
+  <audio id="musica" loop>
+    <source src="musica.mp3" type="audio/mpeg">
+  </audio>
+
+  <script>
+    const btnCarta = document.getElementById("btnCarta");
+    const mensaje = document.getElementById("mensaje");
+    const pdf = document.getElementById("pdf");
+    const musica = document.getElementById("musica");
+    const btnMusica = document.getElementById("btnMusica");
+
+    btnCarta.addEventListener("click", () => {
+      mensaje.classList.remove("oculto");
+      pdf.classList.remove("oculto");
+      btnMusica.classList.remove("oculto");
+      musica.play();
+    });
+
+    btnMusica.addEventListener("click", () => {
+      if (musica.paused) {
+        musica.play();
+        btnMusica.textContent = "⏸";
+      } else {
+        musica.pause();
+        btnMusica.textContent = "▶";
+      }
+    });
+  </script>
+
+</body>
+</html>
+
